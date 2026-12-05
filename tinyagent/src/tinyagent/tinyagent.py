@@ -19,8 +19,10 @@ class TinyAgent:
 
     def _step(self, task: str) -> str:
         """Perform a single step"""
-        # Placeholder
-        return f"Received: {task}"
+        messages = [{"role": "user", "content": task}]
+        response = self.llm.generate(messages)
+        self.trajectory.add(response)
+        return response.content
 
     def _execute_action(self, action: str) -> str:
         """Execute a tool action."""

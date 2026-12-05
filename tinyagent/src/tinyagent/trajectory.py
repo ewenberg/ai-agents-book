@@ -1,4 +1,7 @@
 from .response import Response
+from .step import Step
+import json
+from dataclasses import asdict
 
 class Trajectory:
     """Records agent exeution as a sequence of runs."""
@@ -25,3 +28,6 @@ class Trajectory:
             step.answer = response.content
 
         self.runs[-1]["steps"].append(step)
+
+    def show(self) -> None:
+        print(json.dumps(self.runs, indent=2, default=asdict))

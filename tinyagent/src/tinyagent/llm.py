@@ -31,6 +31,7 @@ class LLM:
         if not self.think:
             body["reasoning_effort"] = "none"
 
+        # POST to the OpenAI-compatible /chat/completions endpoing
         request = urllib.request.Request(
             f"{self.base_url}/chat/completions",
             data=json.dumps(body).encode(),
@@ -42,6 +43,7 @@ class LLM:
         with urllib.request.urlopen(request) as response:
             data = json.loads(response.read())
 
+        # extract message, tool_call, and metadata
         message = data["choices"][0]["message"]
         tool_calls = message.get("tool_calls")
         tool_call = tool_calls[0] if tool_calls else None
